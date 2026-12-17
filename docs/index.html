@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ibrohimxon TV</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #0b1f17; --bg2: #10291f; --card: #13342a; --line: #1f4d3d;
+    --gold: #f5c542; --gold2: #ffdf7e; --green: #19c37d; --text: #f3f7f2; --muted: #9bb8aa;
+    --pink: #ff5f8f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Nunito", Arial, sans-serif;
+    background: radial-gradient(120% 60% at 50% 0%, #17503a 0%, var(--bg) 60%) fixed, var(--bg);
+    color: var(--text); min-height: 100vh; padding: 14px 14px 40px;
+  }
+  /* tabs */
+  .tabs { display: flex; gap: 6px; background: var(--bg2); border: 2px solid var(--line); border-radius: 18px; padding: 6px; position: sticky; top: 8px; z-index: 5; }
+  .tab { flex: 1; border: 0; background: transparent; color: var(--muted); font-weight: 800; font-size: 13px; padding: 11px 4px; white-space: nowrap; border-radius: 13px; cursor: pointer; font-family: inherit; }
+  .tab.on { background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #2a1d00; box-shadow: 0 4px 14px rgba(245,197,66,.35); }
+  .page { display: none; animation: fade .3s ease; }
+  .page.on { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+
+  /* hero */
+  .hero { display: flex; align-items: center; gap: 12px; margin: 18px 0 16px; }
+  .hero img { width: 118px; height: 118px; border-radius: 50%; border: 4px solid var(--gold); box-shadow: 0 0 0 4px rgba(245,197,66,.18), 0 10px 30px rgba(0,0,0,.45); flex-shrink: 0; object-fit: cover; animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px) rotate(-2deg); } }
+  .bubble { position: relative; background: #fff; color: #10291f; border-radius: 18px; padding: 13px 15px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+  .bubble::before { content: ""; position: absolute; left: -10px; top: 50%; transform: translateY(-50%); border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
+  .bubble b { display: block; font-size: 17px; line-height: 1.25; }
+  .bubble span { display: block; margin-top: 5px; font-size: 13px; color: #4a6b5c; font-weight: 600; }
+
+  /* services */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .svc { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 14px 10px 14px; text-align: center; cursor: pointer; position: relative; overflow: hidden; transition: transform .12s, border-color .12s; }
+  .svc:active { transform: scale(.97); }
+  .svc:hover { border-color: var(--gold); }
+  .svc .pic { position: relative; width: 92px; height: 92px; margin: 0 auto 8px; }
+  .svc .pic img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid rgba(245,197,66,.6); }
+  .svc .pic i { position: absolute; right: -6px; bottom: -2px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 21px; background: var(--bg2); border: 2px solid var(--gold); }
+  .svc h3 { font-size: 15px; line-height: 1.2; min-height: 2.4em; display: flex; align-items: center; justify-content: center; }
+  .svc p { font-size: 11.5px; color: var(--muted); margin-top: 4px; min-height: 2.6em; }
+  .price { display: inline-block; margin-top: 8px; background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #2a1d00; font-weight: 800; font-size: 12.5px; padding: 5px 11px; border-radius: 999px; }
+  .svc.wide { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px; }
+  .svc.wide .pic { margin: 0; flex-shrink: 0; }
+  .svc.wide h3 { justify-content: flex-start; min-height: 0; }
+
+  h2 { font-size: 20px; margin: 26px 2px 12px; }
+  .step { display: flex; align-items: center; gap: 12px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 13px 14px; margin-bottom: 10px; font-weight: 700; font-size: 14.5px; }
+  .step b { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: var(--pink); color: #fff; }
+
+  .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 20px 16px; margin-top: 18px; text-align: center; }
+  .panel img { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--gold); }
+  .panel h3 { margin: 12px 0 8px; font-size: 19px; }
+  .panel p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .btn { display: block; width: 100%; margin-top: 16px; border: 0; border-radius: 16px; padding: 15px; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer; background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #2a1d00; box-shadow: 0 5px 0 #b88a12; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b88a12; }
+  .btn.ghost { background: transparent; color: var(--text); border: 2px solid var(--line); box-shadow: none; }
+  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg2); border-top: 2px solid var(--gold); border-radius: 24px 24px 0 0; padding: 18px 16px 26px; transform: translateY(105%); transition: transform .28s cubic-bezier(.2,.9,.3,1); max-height: 92vh; overflow-y: auto; }
+  .sheet.on { transform: none; } .sheet-bg.on { opacity: 1; pointer-events: auto; }
+  .sheet-h { display: flex; justify-content: space-between; align-items: center; font-size: 19px; font-weight: 800; }
+  .sheet-h button { background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; }
+  .fprice { display: inline-block; margin: 8px 0 6px; background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #2a1d00; font-weight: 800; font-size: 13px; padding: 5px 12px; border-radius: 999px; }
+  .sheet label { display: block; margin: 12px 2px 6px; font-size: 13px; color: var(--muted); font-weight: 700; }
+  .sheet input, .sheet textarea { width: 100%; background: var(--card); border: 2px solid var(--line); border-radius: 14px; color: var(--text); font: inherit; font-size: 15px; padding: 12px; outline: none; resize: vertical; }
+  .sheet input:focus, .sheet textarea:focus { border-color: var(--gold); }
+  .ferr { color: var(--pink); font-size: 13px; min-height: 18px; margin-top: 6px; }
+  .fnote { color: var(--muted); font-size: 12.5px; margin-top: 12px; line-height: 1.45; text-align: center; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <button class="tab on" data-p="order">🎬 Buyurtma</button>
+  <button class="tab" data-p="partner">🤝 Hamkorlik</button>
+  <button class="tab" data-p="orders">📦 Buyurtmalar</button>
+</div>
+
+<!-- ORDER -->
+<section class="page on" id="order">
+  <div class="hero">
+    <img src="avatar.png" alt="">
+    <div class="bubble"><b id="hello">Assalomu alaykum! Qanday video tayyorlaymiz?</b><span>Hikoyangizni Ibrohimxon uslubida jonlantiramiz</span></div>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <h2>Qanday ishlaydi?</h2>
+  <div class="step"><b>1</b>Video turini tanlab, hikoyangizni yozasiz</div>
+  <div class="step"><b>2</b>Admin karta raqamini yuboradi, to'lab chekni tashlaysiz</div>
+  <div class="step"><b>3</b>Tayyor video Telegram'ingizga keladi</div>
+</section>
+
+<!-- PARTNERSHIP -->
+<section class="page" id="partner">
+  <div class="panel">
+    <img src="avatar.png" alt="">
+    <h3>Hamkorlik</h3>
+    <p id="partnerText"></p>
+    <button class="btn" id="contactBtn">✉️ Admin bilan bog'lanish</button>
+  </div>
+</section>
+
+<!-- MY ORDERS -->
+<section class="page" id="orders">
+  <div class="panel">
+    <img src="avatar.png" alt="">
+    <h3>Mening buyurtmalarim</h3>
+    <p>Buyurtmangiz holatini admin bilan yozishmada bilib olasiz. Tayyor video ham o'sha yerga keladi.</p>
+    <button class="btn" id="myOrdersBtn">📦 Admin bilan yozishma</button>
+  </div>
+</section>
+
+<div class="foot" id="foot"></div>
+
+<!-- ORDER FORM (bottom sheet) -->
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-h"><span id="fTitle"></span><button id="fClose">✕</button></div>
+  <div class="fprice" id="fPrice"></div>
+  <label>Ismingiz</label>
+  <input id="fName" placeholder="Masalan: Aziz">
+  <label>Hikoyangiz / istaklaringiz</label>
+  <textarea id="fStory" rows="5" placeholder="Video kim uchun, ismlar, qanday voqea yoki tabrik..."></textarea>
+  <div class="ferr" id="fErr"></div>
+  <button class="btn" id="fSend">📩 Buyurtmani yuborish</button>
+  <p class="fnote">Tugmani bossangiz, admin bilan chat ochiladi — tayyor xabarni <b>yuborish</b>ni bosing. Rasmlarni ham shu yerga tashlashingiz mumkin.</p>
+</div>
+
+<script>
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#0b1f17'); tg.setBackgroundColor('#0b1f17'); } catch (e) {} }
+
+const fmt = (n) => n.toLocaleString('ru-RU').replace(/,/g, ' ');
+let CFG = null;
+
+// Open a chat with the admin, with the order text already typed in.
+function openAdmin(text) {
+  if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+  const url = `https://t.me/${CFG.admin_username}` + (text ? `?text=${encodeURIComponent(text)}` : '');
+  if (tg) tg.openTelegramLink(url); else location.href = url;
+}
+
+let current = null;
+function openForm(s) {
+  current = s;
+  document.getElementById('fTitle').textContent = `${s.emoji} ${s.title}`;
+  document.getElementById('fPrice').textContent = `${fmt(s.price)} ${CFG.currency}dan`;
+  document.getElementById('fErr').textContent = '';
+  const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+  if (u && !document.getElementById('fName').value) document.getElementById('fName').value = u.first_name || '';
+  document.getElementById('sheet').classList.add('on');
+  document.getElementById('sheetBg').classList.add('on');
+}
+function closeForm() {
+  document.getElementById('sheet').classList.remove('on');
+  document.getElementById('sheetBg').classList.remove('on');
+}
+document.getElementById('fClose').onclick = closeForm;
+document.getElementById('sheetBg').onclick = closeForm;
+document.getElementById('fSend').onclick = () => {
+  const name = document.getElementById('fName').value.trim();
+  const story = document.getElementById('fStory').value.trim();
+  if (story.length < 5) { document.getElementById('fErr').textContent = 'Iltimos, hikoyangizni yozing ✍️'; return; }
+  const text = `🎬 YANGI BUYURTMA\n` +
+    `Xizmat: ${current.emoji} ${current.title}\n` +
+    `Narxi: ${fmt(current.price)} ${CFG.currency}dan\n` +
+    `Ism: ${name || '-'}\n\n` +
+    `Hikoya:\n${story}\n\n` +
+    `To'lov uchun karta raqamini yuboring 🙏`;
+  openAdmin(text);
+};
+
+fetch('config.json', { cache: 'no-store' }).then(r => r.json()).then(cfg => {
+  CFG = cfg;
+  const name = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name;
+  if (name) document.getElementById('hello').textContent = `Assalomu alaykum, ${name}! Qanday video tayyorlaymiz?`;
+  document.getElementById('partnerText').textContent = cfg.partnership_text;
+  document.getElementById('foot').textContent = '@' + cfg.bot_username;
+
+  const grid = document.getElementById('grid');
+  cfg.services.forEach((s, i) => {
+    const wide = cfg.services.length % 2 === 1 && i === cfg.services.length - 1;
+    const el = document.createElement('div');
+    el.className = 'svc' + (wide ? ' wide' : '');
+    el.innerHTML = `<div class="pic"><img src="avatar.png" alt=""><i>${s.emoji}</i></div>
+      <div><h3>${s.title}</h3><p>${s.desc || ''}</p><div class="price">${fmt(s.price)} ${cfg.currency}dan</div></div>`;
+    el.onclick = () => openForm(s);
+    grid.appendChild(el);
+  });
+});
+
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === t.dataset.p));
+  if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+});
+document.getElementById('myOrdersBtn').onclick = () => openAdmin('');
+document.getElementById('contactBtn').onclick = () => openAdmin("Assalomu alaykum! Hamkorlik bo'yicha yozyapman.");
+</script>
+</body>
+</html>

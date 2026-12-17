@@ -1,0 +1,44 @@
+{
+  "brand": "Ibrohimxon TV",
+  "bot_username": "ibrohimxon_tv_bot",
+  "admin_username": "ibrohimxon_tv",
+  "currency": "so'm",
+  "partnership_text": "Bloger, reklama agentligi yoki to'yxona bo'lsangiz — birga ishlaymiz! Doimiy mijozlarga maxsus narxlar va foiz tizimi bor.",
+  "services": [
+    {
+      "id": "story",
+      "emoji": "📖",
+      "title": "Shaxsiy hikoya video",
+      "price": 60000,
+      "desc": "Hayotingizdagi voqeani Ibrohimxon uslubida jonlantiramiz"
+    },
+    {
+      "id": "greeting",
+      "emoji": "🎉",
+      "title": "Tabrik video",
+      "price": 60000,
+      "desc": "Tug'ilgan kun, bayram, yubiley uchun tabrik"
+    },
+    {
+      "id": "love",
+      "emoji": "💞",
+      "title": "Love story",
+      "price": 60000,
+      "desc": "Sevgi hikoyangiz, nikoh to'yi uchun video"
+    },
+    {
+      "id": "clip",
+      "emoji": "🎵",
+      "title": "Musiqa uchun klip",
+      "price": 360000,
+      "desc": "Qo'shig'ingiz uchun to'liq klip"
+    },
+    {
+      "id": "business",
+      "emoji": "💼",
+      "title": "Biznes reklama",
+      "price": 60000,
+      "desc": "Do'kon, kafe yoki xizmatingiz uchun reklama"
+    }
+  ]
+}
